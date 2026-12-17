@@ -6,7 +6,7 @@ import { useState } from 'react';
 import AdminAuthForm from '@/components/admin/AdminAuthForm';
 import ClientAuthForm from './ClientAuthForm';
 export interface PortalAuthSettings { adminConfigured: boolean; clientConfigured: boolean; signupEnabled: boolean; captchaSiteKey: string; }
-export default function PortalAuthPanel({ settings, notice }: { settings: PortalAuthSettings; notice?: 'invalid' | 'updated' }) {
+export default function PortalAuthPanel({ settings, notice }: { settings: PortalAuthSettings; notice?: 'invalid' | 'updated' | 'confirmed' }) {
  const { t: tr } = useI18n();
   const [access, setAccess] = useState<'client' | 'admin'>('client');
   const configured = access === 'client' ? settings.clientConfigured : settings.adminConfigured;
@@ -16,6 +16,7 @@ export default function PortalAuthPanel({ settings, notice }: { settings: Portal
     <div className="mb-6 grid grid-cols-2 rounded-xl bg-[#F1F2F5] p-1" role="group" aria-label={tr("Type d’accès")}><button type="button" onClick={() => setAccess('client')} aria-pressed={access === 'client'} className={`rounded-lg px-3 py-3 text-xs font-medium ${access === 'client' ? 'bg-white text-[#9D3A08] shadow-sm' : 'text-[#71747B]'}`}>{tr("Espace client")}</button><button type="button" onClick={() => setAccess('admin')} aria-pressed={access === 'admin'} className={`rounded-lg px-3 py-3 text-xs font-medium ${access === 'admin' ? 'bg-white text-[#9D3A08] shadow-sm' : 'text-[#71747B]'}`}>{tr("Administration")}</button></div>
     {notice === 'invalid' && <p role="alert" className="mb-4 rounded-lg bg-orange-50 p-3 text-xs text-[#924A16]">{tr("Le lien est invalide ou expiré. Recommencez depuis ce navigateur.")}</p>}
     {notice === 'updated' && <p role="status" className="mb-4 rounded-lg bg-green-50 p-3 text-xs text-green-800">{tr("Mot de passe modifié. Vous pouvez vous reconnecter.")}</p>}
+    {notice === 'confirmed' && <p role="status" className="mb-4 rounded-lg bg-green-50 p-3 text-xs text-green-800">{tr("Adresse email confirmée. L’activation du compte reste soumise à une vérification manuelle.")}</p>}
     {!configured && <p role="status" className="mb-5 rounded-lg border border-orange-100 bg-orange-50 p-3 text-xs leading-relaxed text-[#924A16]">{tr(access === 'client' ? 'Connexion client à activer : le service d’identité n’est pas encore raccordé.' : 'Administration verrouillée : le service d’identité et les comptes autorisés ne sont pas encore configurés.')}</p>}
     <div key={access} className="portal-auth-view">{tr(access === 'client' ? <ClientAuthForm configured={settings.clientConfigured} signupEnabled={settings.signupEnabled} captchaSiteKey={settings.captchaSiteKey} /> : <AdminAuthForm configured={settings.adminConfigured} mode="login" />)}</div>
     {access === 'client' && <Link href="/espace-client/demo" className="mt-5 block rounded-lg border border-black/10 p-3 text-center text-xs underline underline-offset-4">{tr("Explorer la démonstration de l’espace client ↗")}</Link>}

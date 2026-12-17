@@ -17,7 +17,9 @@ export function createPlatformService(){
 export async function requirePlatformContext(){
  const actor=await requireAdmin();if(!platformBridgeEnabled())return {state:'disabled' as const};
  const auth=await createAdminAuthClient();if(!auth)return {state:'unavailable' as const};
- try{const verified=await auth.auth.getUser();if(verified.error||verified.data.user?.id!==actor.id)return {state:'forbidden' as const};const {data,error}=await auth.auth.mfa.getAuthenticatorAssuranceLevel();if(error)return {state:'unavailable' as const};if(data?.currentLevel!=='aal2')return {state:'mfa' as const};}catch{return {state:'unavailable' as const};}
+ // Explicit owner policy: password-only administration. Keep strict server-side identity,
+ // email allowlist and CLIENT staff-role checks; do not trust a browser-supplied actor.
+ try{const verified=await auth.auth.getUser();if(verified.error||verified.data.user?.id!==actor.id)return {state:'forbidden' as const};}catch{return {state:'unavailable' as const};}
  const service=createPlatformService();if(!service)return {state:'unavailable' as const};return {state:'ready' as const,actor,service};
 }
 export async function readPlatformAdmin():Promise<PlatformPage>{

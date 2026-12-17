@@ -84,4 +84,4 @@ Après activation explicite du pont sécurisé, Demandes/Clients/Comptes/Opérat
 
 ## Mot de passe administrateur et MFA
 
-Le changement de mot de passe exige désormais une session `aal2` côté serveur, y compris après un lien de récupération. Toute erreur de niveau d’assurance ferme l’opération. Activer/vérifier TOTP dans `/admin/securite` puis revenir à `/admin/reinitialisation` via le lien proposé. La perte du facteur passe par la procédure contrôlée du fournisseur, sans exception applicative. Voir [le correctif et la recette](security-hardening.md#2-changement-du-mot-de-passe-administrateur).
+Par décision explicite du propriétaire (16 décembre 2026), la connexion et la gestion des clients via le pont acceptent le mot de passe seul ; l’identité confirmée et allowlistée reste vérifiée côté serveur, et le rôle staff reste contrôlé pour le pont. Le changement du mot de passe admin demeure protégé par `aal2`. Les exigences MFA du portail client et du registre interne de groupe ne changent pas. Voir [la politique et les contrôles](security-hardening.md#2-gestion-client-du-pont-par-mot-de-passe-seul).
