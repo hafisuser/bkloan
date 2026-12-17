@@ -19,7 +19,7 @@ Si Bolt ne donne pas accès à ces fonctions, aux migrations nécessaires ou à 
 
 Ces cibles doivent être **deux projets d’identité distincts**, pas seulement deux noms de schéma dans une même base. Le code refuse une URL Auth identique pour les deux espaces. Si le projet Bolt principal utilise une base CLIENT, la seconde identité ADMIN doit être fournie par un autre projet compatible, si Bolt permet cette connexion depuis le serveur Next.js. Cette possibilité reste à confirmer dans le compte Bolt concerné.
 
-Le projet ADMIN ne doit jamais accepter l’inscription publique. Le pont serveur dispose d’une clé élevée du projet CLIENT, garde l’identité ADMIN et `aal2`, puis vérifie le rôle dans `client_private.staff`. Aucun rapprochement par email ne doit remplacer cette relation explicite.
+Le projet ADMIN ne doit jamais accepter l’inscription publique. Le pont serveur dispose d’une clé élevée du projet CLIENT, revérifie l’identité ADMIN par mot de passe et allowlist d’emails, puis vérifie le rôle dans `client_private.staff`. Par choix explicite du propriétaire (16 décembre 2026), le pont de gestion des clients utilise le mot de passe seul : `aal2` n’y est pas exigé. Le changement de mot de passe admin reste protégé par `aal2`. La clé reste strictement côté serveur et l’identité doit être confirmée et allowlistée. Aucun rapprochement par email ne remplace la relation explicite `admin_subject`.
 
 ## 2. Générer les fichiers dans le terminal Bolt
 
@@ -69,7 +69,7 @@ Le refus de rejeu est volontaire : ce kit n’est **pas** un outil de mise à ni
 
 À effectuer dans les réglages privés des projets, pas en modifiant des lignes Auth à la main :
 
-1. ADMIN : désactiver l’inscription publique ; créer/inviter **contact@helvetiaflow.com** par le canal officiel ; confirmer son email ; activer son facteur TOTP et vérifier une session `aal2`.
+1. ADMIN : désactiver l’inscription publique ; créer/inviter **contact@helvetiaflow.com** par le canal officiel et confirmer l’email. Le mot de passe seul est utilisé pour l’administration selon le choix du propriétaire ; TOTP reste facultatif.
 2. CLIENT : imposer la confirmation email. Laisser l’inscription publique désactivée au début. Si elle est activée ensuite, configurer Turnstile natif côté fournisseur et sa clé de site côté application ; contrôler les limites d’envoi et la protection anti-abus.
 3. Définir la véritable origine HTTPS du site et les retours autorisés exacts :
    - `/admin/auth/retour` ;
@@ -120,8 +120,8 @@ L’adresse officielle dans le code ou l’allowlist **ne crée pas de compte ni
 
 - Aucun accès anonyme aux RPC privés ou aux tables ; compte client A incapable de consulter/modifier B.
 - Première inscription : email confirmé, consultation seulement, KYC pending, quatre poches à zéro, aucun rôle staff attribué par les métadonnées.
-- Administrateur non autorisé refusé ; propriétaire reconnu ; session sans MFA refusée par le pont ; rôles opérateur/auditeur respectés.
-- Parcours connexion, TOTP, invitation, récupération et déconnexion fonctionnels sur les vraies API. Contrôler aussi les quotas, les alertes et les paramètres de session.
+- Administrateur non autorisé refusé ; propriétaire reconnu par identité allowlistée et rôle staff ; administration acceptée sans MFA selon la politique choisie ; rôles opérateur/auditeur respectés.
+- Parcours connexion par mot de passe, invitation, récupération et déconnexion à recetter sur les vraies API. TOTP reste disponible mais n’est pas exigé pour l’administration. Contrôler aussi les quotas, les alertes et les paramètres de session.
 - Version RPC `schema_version = 9`, migrations 010, 011 et 012 enregistrées. Références internes aléatoires à clé volontairement invalide `00`, jamais présentées comme comptes bancaires réels.
 - Dépôt sans crédit avant approbation, blocage des sorties d’un compte bloqué, partie double et idempotence, impossibilité de réécrire l’historique.
 - Aucun crédit initial automatique. Tout montant initial saisi plus tard doit être explicite, interne et audité, jamais déclaré comme avoir bancaire vérifié.

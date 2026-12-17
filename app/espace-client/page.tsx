@@ -17,5 +17,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ClientSpacePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const client = getClientAuthConfig();
   const query = await searchParams;
-  return <><PortalLanding settings={{ adminConfigured: !!getAdminAuthConfig(), clientConfigured: !!client, signupEnabled: client?.signupEnabled || false, captchaSiteKey: client?.captchaSiteKey || '' }} notice={query.confirmation === 'invalid' ? 'invalid' : query.password === 'updated' ? 'updated' : undefined} /><Footer homeLinks /></>;
+  return <><PortalLanding settings={{ adminConfigured: !!getAdminAuthConfig(), clientConfigured: !!client, signupEnabled: client?.signupEnabled || false, captchaSiteKey: client?.captchaSiteKey || '' }} notice={query.confirmation === 'invalid' ? 'invalid' : query.confirmation === 'confirmed' ? 'confirmed' : query.password === 'updated' ? 'updated' : undefined} /><Footer homeLinks /></>;
 }

@@ -23,7 +23,7 @@ const CELLS = [
   { kind: 'service', name: 'Administration', text: 'Un espace séparé pour les comptes expressément autorisés.', tag: 'Équipe', detail: 'Accès restreint', href: '#connexion', icon: 'lock', src: '/media/portal-administration.webp', position: '50% 35%' },
 ] as const;
 
-export default function PortalLanding({ settings, notice }: { settings: PortalAuthSettings; notice?: 'invalid' | 'updated' }) {
+export default function PortalLanding({ settings, notice }: { settings: PortalAuthSettings; notice?: 'invalid' | 'updated' | 'confirmed' }) {
  const { t: tr } = useI18n();
   return <main className="portal-page hf-login-page bg-[#E8E9ED] p-2 text-[#1B1A1B]">
     <section className="portal-intro relative overflow-hidden rounded-[18px] bg-[#FEFFFE] px-5 pb-8 pt-5 sm:px-9 lg:px-12 lg:pb-12">

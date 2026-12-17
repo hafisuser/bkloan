@@ -1,13 +1,14 @@
 # Traitement des trois points de l’audit
 
-**Base de travail :** `18a3e7d`, branche `arena/4e037cef-bkloan`. Les changements décrits ci-dessous traitent SEC-01, SEC-02 et le contournement démontré de SEC-03. Aucune marque, langue, règle financière, donnée distante ni migration SQL n’est modifiée.
+**Base historique :** `18a3e7d`, branche `arena/4e037cef-bkloan`. SEC-01/SEC-02/SEC-03 restent traités comme indiqué. La politique d’accès au pont admin CLIENT a été distinctement modifiée le 16 décembre 2026 : la gestion courante des clients accepte désormais le mot de passe seul, par décision du propriétaire.
 
 ## État des corrections
 
 | Point | Traitement réalisé | Validation locale |
 | --- | --- | --- |
 | SEC-01 — En-têtes incomplets | En-têtes généraux, CSP complète avec nonce différent par réponse, restrictions de scripts et d’encadrement, suppression de X-Powered-By et HSTS de production | HTTP sur pages publiques, privées, API et erreur 404 ; nonce unique et identique aux scripts Next ; tentative d’injection inline sans nonce bloquée dans le navigateur |
-| SEC-02 — Mot de passe admin sans contrôle MFA explicite | Exigence serveur stricte `currentLevel === 'aal2'`, y compris récupération ; refus si fournisseur absent, erreur ou niveau inconnu | Fournisseur simulé : aucun `updateUser` à aal1 ; succès aal2 avec demande de déconnexion globale ; erreurs, absence d’identité et saisies invalides refusées |
+| SEC-02 — Changement du mot de passe administrateur | Garde serveur `currentLevel === 'aal2'` conservée ; refus fermé si niveau absent, insuffisant ou erreur fournisseur | Tests : aal1/état inconnu/erreur refusés sans `updateUser` ; AAL2 autorise la modification suivie d’une révocation globale |
+| SEC-04 — Pont d’administration CLIENT | Sur décision explicite du propriétaire (16 décembre 2026), accès au pont avec mot de passe seul ; identité allowlistée revalidée, rôle staff vérifié et clé de service uniquement côté serveur | Tests statiques et typecheck ; recette réelle du pont encore bloquée par la configuration serveur manquante |
 | SEC-03 — Filtre PDF par regex contournable | Analyse structurelle des objets et noms PDF décodés, y compris objets compressés, dans un worker Node borné ; flux document et KYC attendent le verdict avant toute transmission | PDF statiques normaux/compressés acceptés ; variantes actives littérales, encodées et compressées refusées ; chiffrement, malformation, profondeur, décompression excessive et saturation refusés |
 
 **Important :** le point PDF est corrigé pour le contournement constaté et renforcé par une nouvelle barrière structurelle. Ce n’est ni un antivirus, ni un assainissement/CDR universel, ni une garantie contre tous les formats ambigus ou vulnérabilités de lecteurs. Le scanner externe obligatoire reste inchangé et indispensable.
@@ -30,20 +31,19 @@ Les pages HTML sont rendues dynamiquement (`force-dynamic`) et marquées `no-sto
 
 Cette protection privilégie la sécurité à la mise en cache statique de l’HTML. Surveiller temps de réponse et coût de rendu après déploiement ; ne pas réactiver un cache HTML sans conception CSP adaptée.
 
-## 2. Changement du mot de passe administrateur
+## 2. Gestion client du pont par mot de passe seul
 
-Fichiers : `lib/admin/actions.ts`, `components/admin/AdminAuthForm.tsx`, `components/admin/AdminMfa.tsx`.
+Fichiers : `lib/admin/actions.ts`, `components/admin/AdminAuthForm.tsx`, `components/admin/AdminMfa.tsx`, `lib/platform-admin/bridge.ts`.
 
-1. L’identité serveur doit toujours être confirmée et autorisée par `requireAdmin`.
-2. Le mot de passe et sa confirmation sont validés.
-3. L’action interroge le niveau d’assurance du fournisseur ; seul `aal2` permet l’appel `updateUser`. Cela s’applique aussi aux administrateurs qui n’ont pas encore activé de facteur : ils doivent d’abord le faire.
-4. Une erreur, une réponse vide/inconnue, une session aal1 ou l’absence du service bloque la modification. Aucun paramètre de formulaire ou lien de récupération ne contourne cette exigence.
-5. Après succès du changement, la déconnexion globale est demandée au fournisseur. Une erreur explicite de révocation est signalée comme résultat partiel sans annoncer une réussite totale ni inviter à recommencer le changement de secret. Les JWT déjà émis peuvent rester valides jusqu’à expiration selon sa politique ; la révocation distante réelle reste à recetter.
+1. Le propriétaire a explicitement choisi le mot de passe seul pour les opérations courantes de gestion des clients via le pont (16 décembre 2026). Cette décision ne modifie pas le changement du mot de passe administrateur, qui exige toujours `currentLevel === 'aal2'` côté serveur.
+2. L’identité ADMIN reste vérifiée côté serveur par `requireAdmin`, email exact allowlisté et `getUser`; le pont confirme que le sujet Auth est celui de la session. Le rôle `client_private.staff` est contrôlé séparément à chaque appel admin.
+3. Un nouveau mot de passe doit compter de 12 à 128 caractères, avec confirmation identique. La modification exige TOTP/AAL2 ; après réussite, toutes les sessions sont révoquées via le fournisseur.
+4. Une identité absente/non autorisée, une saisie invalide, un niveau AAL2 absent ou une erreur fournisseur n’est pas présentée comme réussite. Un échec de révocation est signalé explicitement ; les JWT déjà émis peuvent rester valides jusqu’à expiration selon le fournisseur.
+5. TOTP est facultatif pour l’accès au pont, mais reste requis pour changer le mot de passe et pour le registre interne du groupe. Les exigences MFA des clients ne sont pas modifiées.
 
-L’écran de mot de passe propose un lien vers `/admin/securite`. L’écran MFA propose le retour vers `/admin/reinitialisation`. En cas de premier accès/récupération, terminer la vérification ou l’activation TOTP puis revenir au mot de passe. La perte du facteur exige la procédure contrôlée du fournisseur d’identité, pas une exception dans le logiciel.
+**Risque accepté pour le pont :** un mot de passe ou une session ADMIN compromis peut suffire à gérer les clients, sous réserve de l’allowlist, de la revalidation d’identité, du rôle staff et de la clé serveur. Le pont reste désactivé jusqu’à ce que sa configuration serveur soit prête.
 
-Les tests utilisent exclusivement un fournisseur simulé et des identités synthétiques. Les emails de récupération, l’enrôlement TOTP réel, la révocation distante et les politiques du fournisseur doivent encore être vérifiés sur un environnement autorisé.
-
+Les tests utilisent exclusivement un fournisseur simulé et des identités synthétiques. Les emails de récupération, la révocation distante et les politiques du fournisseur doivent encore être vérifiés sur un environnement autorisé.
 ## 3. Contrôle structurel des PDF
 
 Fichiers : `lib/communications/documents.ts`, `lib/communications/pdf-inspector.cjs`, les actions document/KYC et `tests/security-hardening.test.ts`.

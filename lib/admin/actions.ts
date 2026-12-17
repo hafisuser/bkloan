@@ -56,7 +56,7 @@ export async function updateAdminPassword(_previous: AdminActionState, form: For
   if (!client) return { error: 'Le service d’identité est indisponible. Réessayez plus tard.' };
   try {
     const { data: assurance, error: assuranceError } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-    // Password recovery does not bypass MFA. Unknown levels/errors must fail closed.
+    // Password changes remain aal2-gated, independently of the client-management bridge.
     if (assuranceError || assurance?.currentLevel !== 'aal2') return { error: 'Validez votre second facteur dans Sécurité avant de modifier le mot de passe administrateur. En cas de perte du facteur, utilisez la récupération contrôlée du fournisseur.' };
     const { error } = await client.auth.updateUser({ password });
     if (error) return { error: 'Modification impossible. Le lien a peut-être expiré ou la politique du fournisseur exige un autre mot de passe.' };
