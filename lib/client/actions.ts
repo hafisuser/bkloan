@@ -42,7 +42,7 @@ export async function registerClient(_previous: ClientActionState, form: FormDat
   if (!await clientRegistrationPolicyReady(config)) return { error: 'L’inscription est indisponible : la confirmation email et les paramètres du service doivent être validés par le propriétaire.' };
   const client = await createClientAuthClient();
   try {
-    const { data, error } = await client!.auth.signUp({ email, password, options: { captchaToken, data:{full_name:fullName,country} } });
+    const { data, error } = await client!.auth.signUp({ email, password, options: { emailRedirectTo: `${config.siteUrl}/espace-client/auth/retour`, captchaToken, data:{full_name:fullName,country} } });
     if (data.session) { await client!.auth.signOut({ scope: 'local' }); return { error: 'La confirmation email obligatoire n’est pas appliquée. Contactez le propriétaire du site.' }; }
     if (error) return { error: 'Impossible de traiter cette inscription. Réessayez plus tard ou utilisez la récupération de mot de passe si vous disposez déjà d’un compte.' };
   } catch { return { error: 'Le service d’inscription est momentanément indisponible.' }; }

@@ -42,7 +42,7 @@ test('les comptes clients nécessitent une confirmation et les mots de passe son
 test('inscription OTP protégée côté serveur, données financières publiques non collectées', () => {
   const actions = readFileSync('lib/client/actions.ts', 'utf8');
   for (const expression of [/config.signupEnabled/, /if \(!captchaToken\)/, /clientRegistrationPolicyReady/, /data.session/, /confirmation/, /acknowledgement/]) assert.match(actions, expression);
-  assert.match(actions, /signUp\(\{ email, password, options: \{ captchaToken/);
+  assert.match(actions, /signUp\(\{ email, password, options: \{ emailRedirectTo:.*captchaToken/);
   assert.match(actions, /verifyOtp\(\{ email, token, type: 'signup'/);
   assert.match(actions, /resend\(\{ type: 'signup', email/);
   assert.ok(actions.includes('!/^\\d{8}$/.test(token)'));
