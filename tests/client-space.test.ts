@@ -52,7 +52,7 @@ test('inscription OTP protégée côté serveur, données financières publiques
   const otp = readFileSync('components/portal/ClientAuthForm.tsx', 'utf8');
   assert.match(otp, /autoComplete="one-time-code"/);
   assert.match(otp, /Renvoyer un code/);
-  assert.doesNotMatch(readFileSync('components/ApplicationForm.tsx', 'utf8'), /createClientAuthClient|supabase|localStorage|sessionStorage|fetch\(/);
+  const application=readFileSync('components/ApplicationForm.tsx','utf8');assert.doesNotMatch(application,/createClientAuthClient|supabase|localStorage|sessionStorage/);assert.match(application,/fetch\('\/api\/applications'/);assert.match(readFileSync('app/api/applications/route.ts','utf8'),/validTurnstile/);
 });
 
 test('les routes privées client sont gardées, callback sans redirection libre', () => {

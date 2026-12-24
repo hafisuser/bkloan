@@ -7223,5 +7223,160 @@
     "To change your password, verify the second factor. If you lose it, use the identity provider’s controlled recovery procedure.",
     "Bestätigen Sie zum Ändern des Passworts den zweiten Faktor. Verwenden Sie bei Verlust das kontrollierte Wiederherstellungsverfahren des Identitätsanbieters.",
     "Para cambiar la contraseña, valide el segundo factor. Si lo pierde, utilice el procedimiento de recuperación controlado del proveedor de identidad."
+  ],
+  "Confidentialité : aucun enregistrement avant votre envoi explicite.": [
+    "Privacy: nothing is saved until you explicitly send it.",
+    "Datenschutz: Es wird nichts gespeichert, bevor Sie es ausdrücklich senden.",
+    "Privacidad: no se guarda nada hasta que usted lo envíe expresamente."
+  ],
+  "Corrigez les champs signalés avant l’envoi.": [
+    "Correct the highlighted fields before sending.",
+    "Korrigieren Sie die markierten Felder vor dem Senden.",
+    "Corrija los campos señalados antes de enviar."
+  ],
+  "Confirmez séparément la transmission de toutes les informations pour continuer.": [
+    "Separately confirm transmission of all information to continue.",
+    "Bestätigen Sie gesondert die Übermittlung aller Angaben, um fortzufahren.",
+    "Confirme por separado la transmisión de toda la información para continuar."
+  ],
+  "L’envoi sécurisé n’est pas encore activé. Vous pouvez télécharger le PDF sans transmettre le dossier.": [
+    "Secure submission is not configured yet. You can download the PDF without sending the application.",
+    "Die sichere Übermittlung ist noch nicht aktiviert. Sie können das PDF herunterladen, ohne den Antrag zu übermitteln.",
+    "El envío seguro aún no está activado. Puede descargar el PDF sin transmitir la solicitud."
+  ],
+  "Terminez ou relancez la vérification anti-robot avant l’envoi.": [
+    "Complete or restart the anti-bot check before sending.",
+    "Schließen Sie die Bot-Prüfung ab oder starten Sie sie neu.",
+    "Complete o reinicie la verificación antirobot antes de enviar."
+  ],
+  "Transmission sécurisée en cours…": [
+    "Securely sending…",
+    "Sichere Übermittlung läuft…",
+    "Envío seguro en curso…"
+  ],
+  "Demande envoyée à l’admin. Elle a été enregistrée dans l’espace protégé. Vous pouvez maintenant fermer cet onglet.": [
+    "Application sent to the admin and stored in the protected workspace. You may now close this tab.",
+    "Antrag an den Admin gesendet und im geschützten Bereich gespeichert. Sie können diesen Tab jetzt schließen.",
+    "Solicitud enviada al administrador y guardada en el espacio protegido. Ya puede cerrar esta pestaña."
+  ],
+  "Trop de demandes récentes pour cette adresse email. Réessayez plus tard ou contactez l’admin.": [
+    "Too many recent applications for this email address. Try again later or contact the admin.",
+    "Zu viele Anträge für diese E-Mail-Adresse. Versuchen Sie es später erneut oder wenden Sie sich an den Admin.",
+    "Hay demasiadas solicitudes recientes para este email. Inténtelo más tarde o contacte con el administrador."
+  ],
+  "La vérification a expiré ou échoué. Relancez-la puis réessayez.": [
+    "The verification expired or failed. Restart it and try again.",
+    "Die Prüfung ist abgelaufen oder fehlgeschlagen. Starten Sie sie neu und versuchen Sie es erneut.",
+    "La verificación caducó o falló. Reiníciela e inténtelo de nuevo."
+  ],
+  "L’envoi est momentanément indisponible ou pas encore configuré. Rien n’a été confirmé comme transmis. Réessayez plus tard.": [
+    "Submission is temporarily unavailable or not configured. No transmission was confirmed. Try again later.",
+    "Die Übermittlung ist vorübergehend nicht verfügbar oder noch nicht konfiguriert. Es wurde keine Übermittlung bestätigt. Versuchen Sie es später erneut.",
+    "El envío no está disponible temporalmente o aún no está configurado. No se confirmó ninguna transmisión. Inténtelo más tarde."
+  ],
+  "Le contenu a changé pendant une tentative. Vérifiez l’aperçu et relancez l’envoi.": [
+    "The content changed during an attempt. Review the preview and send again.",
+    "Der Inhalt wurde während eines Versuchs geändert. Prüfen Sie die Vorschau und senden Sie erneut.",
+    "El contenido cambió durante un intento. Revise la vista previa y vuelva a enviar."
+  ],
+  "La demande n’a pas été acceptée. Vérifiez votre saisie et réessayez.": [
+    "The application was not accepted. Check your entries and try again.",
+    "Der Antrag wurde nicht angenommen. Prüfen Sie Ihre Angaben und versuchen Sie es erneut.",
+    "No se aceptó la solicitud. Revise los datos e inténtelo de nuevo."
+  ],
+  "La réponse du serveur n’a pas été reçue. Vérifiez l’état avant une nouvelle tentative; votre demande n’est pas confirmée.": [
+    "No server response was received. Check the status before retrying; your application is not confirmed.",
+    "Keine Serverantwort erhalten. Prüfen Sie den Status, bevor Sie es erneut versuchen; Ihr Antrag ist nicht bestätigt.",
+    "No se recibió respuesta del servidor. Compruebe el estado antes de reintentar; su solicitud no está confirmada."
+  ],
+  "Transmission directe à l’admin": [
+    "Send directly to the admin",
+    "Direkt an den Admin senden",
+    "Enviar directamente al administrador"
+  ],
+  "En envoyant, vous transmettez toutes les valeurs de ce formulaire, y compris les champs facultatifs IBAN et numéro de sécurité sociale, au serveur sécurisé du site et à la boîte admin protégée. L’admin peut utiliser l’email saisi pour vous contacter. Le contenu sera automatiquement supprimé 30 jours après la clôture par l’admin. L’envoi ne transmet pas le PDF téléchargé et ne constitue ni une décision ni un accord de financement.": [
+    "By sending, you transmit every value in this form, including optional IBAN and social security number, to the site's secure server and protected admin inbox. The admin may use the email you provided to contact you. The contents are automatically deleted 30 days after the admin closes the request. The PDF is not sent; this is not a financing decision or approval.",
+    "Mit dem Senden übermitteln Sie alle Angaben dieses Formulars, einschließlich optionaler IBAN und Sozialversicherungsnummer, an den sicheren Server der Website und den geschützten Admin-Eingang. Der Admin kann Sie über Ihre E-Mail kontaktieren. Die Inhalte werden 30 Tage nach Schließung durch den Admin automatisch gelöscht. Das PDF wird nicht gesendet; dies ist keine Finanzierungsentscheidung oder -zusage.",
+    "Al enviar, transmite todos los datos del formulario, incluidos el IBAN y el número de seguridad social opcionales, al servidor seguro y al buzón protegido del administrador. El administrador puede contactarle por el email indicado. El contenido se elimina automáticamente 30 días después del cierre. No se envía el PDF y esto no constituye una decisión ni aprobación de financiación."
+  ],
+  "J’autorise expressément la transmission à l’admin de toutes les informations affichées dans cet aperçu, y compris les données facultatives sensibles, pour examiner ma demande et me contacter. J’ai compris la suppression 30 jours après clôture.": [
+    "I expressly authorize sending all information in this preview, including optional sensitive data, to the admin to review my application and contact me. I understand deletion occurs 30 days after closure.",
+    "Ich stimme ausdrücklich zu, alle Angaben dieser Vorschau einschließlich optionaler sensibler Daten an den Admin zu übermitteln, damit mein Antrag geprüft und ich kontaktiert werden kann. Mir ist die Löschung 30 Tage nach Schließung bekannt.",
+    "Autorizo expresamente el envío al administrador de toda la información de esta vista previa, incluidos los datos sensibles opcionales, para revisar mi solicitud y contactarme. Entiendo que se elimina 30 días después del cierre."
+  ],
+  "Relancer la vérification anti-robot": [
+    "Restart anti-bot verification",
+    "Bot-Prüfung neu starten",
+    "Reiniciar verificación antirobot"
+  ],
+  "L’envoi direct n’est pas encore activé sur ce site. Le PDF reste disponible au téléchargement.": [
+    "Direct submission is not enabled on this site yet. The PDF is still available to download.",
+    "Die direkte Übermittlung ist auf dieser Website noch nicht aktiviert. Das PDF kann weiterhin heruntergeladen werden.",
+    "El envío directo aún no está activado en este sitio. El PDF sigue disponible para descargar."
+  ],
+  "Envoi en cours…": [
+    "Sending…",
+    "Wird gesendet…",
+    "Enviando…"
+  ],
+  "Envoyer à l’admin": [
+    "Send to admin",
+    "An Admin senden",
+    "Enviar al administrador"
+  ],
+  "Préparez une demande de prêt, d’investissement ou de crédit-bail. Aperçu et PDF locaux ; transmission à l’admin uniquement après confirmation explicite.": [
+    "Prepare a lending, investment or leasing application. Preview and PDF are local; submission to the admin only after explicit confirmation.",
+    "Bereiten Sie einen Kredit-, Investitions- oder Leasingantrag vor. Vorschau und PDF lokal; Übermittlung nur nach ausdrücklicher Bestätigung.",
+    "Prepare una solicitud de préstamo, inversión o arrendamiento. Vista previa y PDF locales; envío al administrador solo tras confirmación explícita."
+  ],
+  "Le formulaire de demande et le simulateur traitent les informations saisies dans la mémoire de l’onglet afin de préparer un aperçu et un PDF local. Avant un envoi explicite, le formulaire n’enregistre pas son contenu dans la base. Lorsque le dispositif de transmission est activé, une action distincte « Envoyer à l’admin », précédée d’un consentement spécifique et d’une vérification anti-robot, transmet l’ensemble des valeurs de la demande au projet CLIENT hébergé sur Supabase, y compris les champs facultatifs IBAN et numéro de sécurité sociale. Les données sont conservées dans un schéma privé, non exposé à l’accès public, et consultables par les administrateurs habilités depuis l’espace admin. L’administrateur peut utiliser l’adresse email fournie pour contacter le demandeur. Le dossier est conservé jusqu’à sa clôture par l’administrateur, puis supprimé automatiquement 30 jours après cette clôture par une tâche planifiée toutes les cinq minutes. Les sauvegardes gérées par l’hébergeur peuvent relever d’un cycle de rétention distinct. L’envoi du dossier n’envoie pas le PDF et ne constitue ni une décision ni un accord de financement. Les données techniques de la vérification anti-robot sont traitées par Cloudflare Turnstile.": [
+    "The application form and calculator process entered information in the browser tab's memory to prepare a local preview and PDF. Before explicit submission, the form does not save its contents in the database. When submission is enabled, a separate ‘Send to admin’ action, preceded by specific consent and an anti-bot check, sends all application values to the CLIENT Supabase project, including optional IBAN and social security number. Data is held in a private schema not exposed to public access and can be viewed by authorized administrators in the admin area. The administrator may use the supplied email address to contact the applicant. The application is kept until an administrator closes it, then automatically deleted 30 days after closure by a scheduled task running every five minutes. Hosting-provider backups may follow a separate retention cycle. Submission does not send the PDF and is not a financing decision or approval. Cloudflare Turnstile processes technical data for the anti-bot check.",
+    "Das Antragsformular und der Rechner verarbeiten eingegebene Informationen im Speicher des Browser-Tabs, um eine lokale Vorschau und PDF-Datei zu erstellen. Vor dem ausdrücklichen Senden werden die Inhalte nicht in der Datenbank gespeichert. Wenn die Übermittlung aktiviert ist, sendet eine separate Aktion „An Admin senden“ nach gesonderter Zustimmung und Bot-Prüfung sämtliche Antragsangaben an das CLIENT-Supabase-Projekt, einschließlich optionaler IBAN und Sozialversicherungsnummer. Die Daten liegen in einem privaten, nicht öffentlich zugänglichen Schema und sind für berechtigte Administratoren im Admin-Bereich einsehbar. Der Administrator kann die angegebene E-Mail-Adresse zur Kontaktaufnahme verwenden. Der Antrag bleibt bis zur Schließung durch einen Administrator gespeichert und wird 30 Tage danach durch einen alle fünf Minuten laufenden geplanten Auftrag automatisch gelöscht. Sicherungen des Hosting-Anbieters können einer eigenen Aufbewahrungsfrist folgen. Die Übermittlung sendet kein PDF und ist keine Finanzierungsentscheidung oder -zusage. Technische Daten der Bot-Prüfung verarbeitet Cloudflare Turnstile.",
+    "El formulario de solicitud y el simulador procesan los datos introducidos en la memoria de la pestaña para preparar una vista previa y un PDF local. Antes del envío explícito, el formulario no guarda su contenido en la base de datos. Cuando el envío está habilitado, una acción independiente «Enviar al administrador», precedida de un consentimiento específico y una verificación antirobot, transmite todos los datos de la solicitud al proyecto CLIENT de Supabase, incluidos el IBAN y el número de seguridad social opcionales. Los datos se guardan en un esquema privado no expuesto al acceso público y los administradores autorizados pueden consultarlos desde el área de administración. El administrador puede utilizar el email facilitado para contactar al solicitante. La solicitud se conserva hasta que el administrador la cierre y se elimina automáticamente 30 días después mediante una tarea programada cada cinco minutos. Las copias de seguridad del proveedor de alojamiento pueden tener un periodo de conservación distinto. El envío no transmite el PDF ni constituye una decisión o aprobación de financiación. Cloudflare Turnstile procesa datos técnicos para la verificación antirobot."
+  ],
+  "Après aperçu, l’utilisateur peut télécharger ou imprimer son PDF sans transmission. Lorsque la fonction serveur est activée et configurée, l’option distincte « Envoyer à l’admin » ne transmet qu’après confirmation explicite les informations saisies au stockage protégé indiqué dans les Mentions légales, y compris les champs facultatifs sensibles. Le dossier reste accessible aux administrateurs habilités pour examen et prise de contact, puis sa suppression de la base active est programmée 30 jours après sa clôture par un administrateur. Cet envoi ne joint pas le PDF téléchargé, ne confirme pas une décision de financement et ne vaut pas signature électronique certifiée.": [
+    "After preview, the user can download or print the PDF without sending it. When the server feature is enabled and configured, the separate ‘Send to admin’ option transmits the entered information only after explicit confirmation to the protected storage described in the Legal Notice, including optional sensitive fields. Authorized administrators can access the application to review it and contact the user; deletion from the active database is scheduled 30 days after an administrator closes it. The PDF is not attached, this does not confirm a financing decision, and it is not a certified electronic signature.",
+    "Nach der Vorschau kann der Nutzer das PDF herunterladen oder drucken, ohne es zu übermitteln. Wenn die Serverfunktion aktiviert und konfiguriert ist, übermittelt die separate Option „An Admin senden“ die eingegebenen Angaben erst nach ausdrücklicher Bestätigung an den in den Rechtlichen Hinweisen beschriebenen geschützten Speicher, einschließlich optionaler sensibler Felder. Berechtigte Administratoren können den Antrag prüfen und Kontakt aufnehmen; die Löschung aus der aktiven Datenbank ist 30 Tage nach Schließung durch einen Administrator vorgesehen. Das PDF wird nicht angehängt; dies bestätigt keine Finanzierungsentscheidung und ist keine zertifizierte elektronische Signatur.",
+    "Después de la vista previa, el usuario puede descargar o imprimir el PDF sin transmitirlo. Cuando la función del servidor está activada y configurada, la opción independiente «Enviar al administrador» transmite los datos introducidos solo tras la confirmación explícita al almacenamiento protegido descrito en el Aviso legal, incluidos los campos sensibles opcionales. Los administradores autorizados pueden revisar la solicitud y contactar al usuario; su eliminación de la base de datos activa se programa 30 días después del cierre por un administrador. No se adjunta el PDF, no se confirma una decisión de financiación y no constituye una firma electrónica certificada."
+  ],
+  "Le formulaire et son aperçu restent dans cet onglet tant que vous ne choisissez pas « Envoyer à l’admin ». Cette action transmet toutes les informations saisies, y compris les champs facultatifs IBAN et sécurité sociale, au serveur sécurisé puis à l’espace admin réservé. L’admin peut utiliser votre email pour vous contacter. Après clôture par l’admin, les données du dossier sont automatiquement supprimées après 30 jours. N’utilisez pas un appareil partagé.": [
+    "Your form and preview stay in this tab until you choose “Send to admin.” This sends all entered information, including optional IBAN and social security number, to the secure server and restricted admin area. The admin may use your email to contact you. After the admin closes the request, its data is automatically deleted after 30 days. Do not use a shared device.",
+    "Das Formular und die Vorschau bleiben in diesem Tab, bis Sie „An Admin senden“ wählen. Dabei werden alle Angaben einschließlich optionaler IBAN und Sozialversicherungsnummer an den sicheren Server und den geschützten Admin-Bereich übertragen. Der Admin kann Sie über Ihre E-Mail kontaktieren. 30 Tage nach Schließung durch den Admin werden die Antragsdaten automatisch gelöscht. Verwenden Sie kein gemeinsam genutztes Gerät.",
+    "El formulario y la vista previa permanecen en esta pestaña hasta que elija «Enviar al administrador». Se transmiten todos los datos, incluidos el IBAN y el número de seguridad social opcionales, al servidor seguro y al área restringida de administración. El administrador puede contactarle por email. Los datos se eliminan automáticamente 30 días después del cierre por el administrador. No utilice un dispositivo compartido."
+  ],
+  "Le formulaire et son aperçu restent dans cet onglet tant que vous ne choisissez pas « Envoyer à l’admin ». Cette action transmet toutes les informations saisies, y compris les champs facultatifs IBAN et sécurité sociale, au serveur sécurisé puis à l’espace admin réservé. L’admin peut utiliser votre email pour vous contacter. Pour chaque demande acceptée par le serveur, les données sont automatiquement supprimées 30 jours après sa clôture par l’admin. N’utilisez pas un appareil partagé.": [
+    "The form and preview stay in this tab until you choose ‘Send to admin.’ This sends all entered information, including optional IBAN and social security number, to the secure server and restricted admin area. The admin may use your email to contact you. For each request accepted by the server, its data is automatically deleted 30 days after the admin closes it. Do not use a shared device.",
+    "Das Formular und die Vorschau bleiben in diesem Tab, bis Sie „An Admin senden“ wählen. Dabei werden alle Angaben einschließlich optionaler IBAN und Sozialversicherungsnummer an den sicheren Server und den geschützten Admin-Bereich übertragen. Der Admin kann Sie per E-Mail kontaktieren. Für jeden vom Server angenommenen Antrag werden die Daten 30 Tage nach der Schließung automatisch gelöscht. Verwenden Sie kein gemeinsam genutztes Gerät.",
+    "El formulario y la vista previa permanecen en esta pestaña hasta que elija «Enviar al administrador». Se transmiten todos los datos, incluidos el IBAN y el número de seguridad social opcionales, al servidor seguro y al área restringida de administración. El administrador puede contactarle por email. Para cada solicitud aceptada por el servidor, los datos se eliminan automáticamente 30 días después del cierre. No utilice un dispositivo compartido."
+  ],
+  "Pour toute demande acceptée par le serveur, le contenu sera automatiquement supprimé 30 jours après sa clôture par l’admin.": [
+    "For every request accepted by the server, its contents will be automatically deleted 30 days after the admin closes it.",
+    "Für jeden vom Server angenommenen Antrag werden die Inhalte 30 Tage nach der Schließung durch den Admin automatisch gelöscht.",
+    "Para toda solicitud aceptada por el servidor, el contenido se eliminará automáticamente 30 días después de su cierre por el administrador."
+  ],
+  "Demande transmise": [
+    "Application sent",
+    "Antrag gesendet",
+    "Solicitud enviada"
+  ],
+  "Votre demande a été enregistrée dans l’espace admin protégé. L’admin pourra vous contacter à l’adresse indiquée. La conservation prend fin 30 jours après la clôture par l’admin.": [
+    "Your application has been recorded in the protected admin area. The admin may contact you at the address provided. Data is retained until 30 days after the admin closes the request.",
+    "Ihr Antrag wurde im geschützten Admin-Bereich erfasst. Der Admin kann Sie unter der angegebenen Adresse kontaktieren. Die Daten werden 30 Tage nach Schließung durch den Admin gelöscht.",
+    "Su solicitud se ha registrado en el área protegida de administración. El administrador puede contactarle en la dirección indicada. Los datos se conservan hasta 30 días después del cierre."
+  ],
+  "Aucun email contenant vos données ni aucun PDF n’a été envoyé. Vous avez transmis les champs du formulaire uniquement.": [
+    "No email containing your data or PDF was sent. Only the form fields were transmitted.",
+    "Es wurde keine E-Mail mit Ihren Daten und kein PDF versendet. Übermittelt wurden nur die Formularangaben.",
+    "No se envió ningún email con sus datos ni ningún PDF. Solo se transmitieron los campos del formulario."
+  ],
+  "Retour à l’accueil": [
+    "Back to home",
+    "Zur Startseite",
+    "Volver al inicio"
+  ],
+  "En envoyant, vous transmettez toutes les valeurs de ce formulaire, y compris les champs facultatifs IBAN et numéro de sécurité sociale, au serveur sécurisé du site et à la boîte admin protégée. L’admin peut utiliser l’email saisi pour vous contacter. Pour toute demande acceptée par le serveur, le contenu sera automatiquement supprimé 30 jours après sa clôture par l’admin. L’envoi ne transmet pas le PDF téléchargé et ne constitue ni une décision ni un accord de financement.": [
+    "By sending, you transmit all values in this form, including the optional IBAN and social security number, to the site's secure server and protected admin inbox. The admin may use the email you entered to contact you. For each application accepted by the server, its contents are automatically deleted 30 days after the admin closes it. The PDF is not sent and this is not a financing decision or approval.",
+    "Mit dem Senden übermitteln Sie alle Angaben dieses Formulars, einschließlich optionaler IBAN und Sozialversicherungsnummer, an den sicheren Server der Website und den geschützten Admin-Eingang. Der Admin kann Sie über die angegebene E-Mail kontaktieren. Für jeden vom Server angenommenen Antrag werden die Inhalte 30 Tage nach Schließung durch den Admin automatisch gelöscht. Das PDF wird nicht gesendet; dies ist keine Finanzierungsentscheidung oder -zusage.",
+    "Al enviar, transmite todos los datos del formulario, incluidos el IBAN y el número de seguridad social opcionales, al servidor seguro del sitio y al buzón protegido del administrador. El administrador puede contactarle por el email indicado. Para cada solicitud aceptada por el servidor, el contenido se elimina automáticamente 30 días después del cierre. No se envía el PDF y esto no constituye una decisión ni aprobación de financiación."
   ]
 }

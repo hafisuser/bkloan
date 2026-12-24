@@ -10,6 +10,7 @@ import { clientDemoSnapshot } from '@/lib/client-portal/demo';
 import { renderToStaticMarkup } from './helpers/render';
 import { LOCALES, translator } from '@/lib/i18n/core';
 const A = 'b0000000-0000-4000-8000-000000000001', B = 'b0000000-0000-4000-8000-000000000002';
+function pgliteClientInstall(){return installationSql('client').replace(/^create extension if not exists pg_cron with schema pg_catalog;$/gm,'');}
 const metadata = { issuer: 'Banque de démonstration', last4: '4242', expiry_month: '12', expiry_year: String(new Date().getUTCFullYear() + 2), currency: 'EUR' };
 function form(extra: Record<string, string> = {}) { const result = new FormData(); for (const [key, value] of Object.entries({ request_id: crypto.randomUUID(), ...metadata, ...extra })) result.set(key, value); return result; }
 
@@ -67,8 +68,11 @@ test('association PostgreSQL : propriétaire issu du JWT, MFA/KYC, idempotence e
       create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,raw_user_meta_data jsonb default '{}');
       create table auth.mfa_factors(id uuid primary key default gen_random_uuid(),user_id uuid,status text);
       create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
-      create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;`);
-    await db.exec(installationSql('client'));
+      create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
+      create schema cron;create sequence cron.job_seq;create table cron.job(jobid bigint primary key,jobname text not null);
+      create function cron.unschedule(p_jobid bigint) returns boolean language plpgsql as $$begin delete from cron.job where jobid=p_jobid;return found;end$$;
+      create function cron.schedule(p_jobname text,p_schedule text,p_command text) returns bigint language plpgsql as $$declare n bigint;begin n:=nextval('cron.job_seq');insert into cron.job values(n,p_jobname);return n;end$$;`);
+    await db.exec(pgliteClientInstall());
     await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,'a@example.test',now()),($2,'b@example.test',now())", [A, B]);
     const as = async (user = A, aal = 'aal2', role = 'authenticated') => { await db.exec('reset role'); await db.query("select set_config('request.jwt.claim.sub',$1,false),set_config('request.jwt.claims',$2,false)", [user, JSON.stringify({ sub: user, aal })]); await db.exec('set role ' + role); };
     const call = async (data: Record<string, unknown> = metadata, key = crypto.randomUUID()) => (await db.query<{ value: { id: string; status: string } }>('select public.client_card_associate($1::jsonb,$2) value', [JSON.stringify(data), key])).rows[0].value;

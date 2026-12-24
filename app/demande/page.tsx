@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { t: tr } = await getI18n();
   return {
   title: tr(`Faire une demande — ${BRAND.name}`),
-  description: tr('Préparez votre demande de prêt, d’investissement ou de crédit-bail. Aperçu et PDF générés localement, sans sauvegarde du formulaire.'),
+  description: tr('Préparez une demande de prêt, d’investissement ou de crédit-bail. Aperçu et PDF locaux ; transmission à l’admin uniquement après confirmation explicite.'),
   robots: { index: false, follow: false },
 };
 }

@@ -23,8 +23,9 @@ test('origine canonique : pas de redirection ouverte ni HTTP en production', () 
 });
 
 test('les rubriques sont réutilisables et ne rendent pas les faux chemins valides', () => {
-  assert.equal(ADMIN_CONFIG.navigation.length, 17);
-  assert.equal(new Set(ADMIN_CONFIG.navigation.map(item => item.slug)).size, 17);
+  assert.equal(ADMIN_CONFIG.navigation.length, 18);
+  assert.equal(new Set(ADMIN_CONFIG.navigation.map(item => item.slug)).size, 18);
+  assert.equal(getAdminSection('candidatures')?.label, 'Demandes publiques');
   assert.equal(getAdminSection('clients')?.label, 'Clients');
   assert.equal(getAdminSection('../parametres'), undefined);
   assert.equal(getAdminSection('auth/retour'), undefined);
@@ -64,7 +65,11 @@ test('pas de collecte publique, publication simulée ou fuite de réglages serve
   const adapter = readFileSync('lib/admin/adapter.ts', 'utf8');
   assert.match(adapter, /requests: \{ connected: false, count: null \}/);
   assert.match(adapter, /publishingEnabled: false/);
-  assert.doesNotMatch(readFileSync('components/ApplicationForm.tsx', 'utf8'), /supabase|localStorage|sessionStorage|fetch\(/);
+  const application = readFileSync('components/ApplicationForm.tsx', 'utf8');
+  assert.doesNotMatch(application, /supabase|localStorage|sessionStorage/);
+  assert.match(application, /fetch\('\/api\/applications'/);
+  assert.match(readFileSync('app/api/applications/route.ts', 'utf8'), /validTurnstile/);
+  assert.match(readFileSync('supabase/client-migrations/202612160002_public_applications.sql', 'utf8'), /client_application_submit/);
   for (const path of ['components/admin/AdminShell.tsx', 'components/admin/AdminAuthForm.tsx', 'components/admin/AdminSettings.tsx']) assert.doesNotMatch(readFileSync(path, 'utf8'), /process.env|localStorage|sessionStorage|ADMIN_ALLOWED_EMAILS|PUBLISHABLE_KEY/);
 });
 

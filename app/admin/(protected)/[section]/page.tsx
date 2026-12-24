@@ -11,6 +11,10 @@ import { requireAdmin } from '@/lib/admin/auth';
 export default async function AdminSection({ params, searchParams }: { params: Promise<{ section: string }>; searchParams: Promise<{ workspace?: string }> }) {
   const section = getAdminSection((await params).section);
   if (!section || !section.slug) notFound();
+  if (section.slug === 'candidatures') {
+    const { default: PublicApplicationsPage } = await import('../candidatures/page');
+    return <PublicApplicationsPage />;
+  }
   if ((platformBridgeEnabled() || ['demandes','cartes','credits','documents','notifications'].includes(section.slug)) && (PLATFORM_SECTIONS as readonly string[]).includes(section.slug)) return <PlatformAdminWorkspace section={section.slug} page={await readPlatformAdmin()}/>;
   if (GROUP_SECTIONS.includes(section.slug)) {
     const identity = await requireAdmin();

@@ -3,8 +3,6 @@ import { calculateLoan, formatMoney, formatRate, type Currency, type LoanSimulat
 
 export const EXPERTISES = ['Prêt', 'Investissement', 'Crédit-bail'] as const;
 export const CERTIFICATION = 'Je certifie sur l’honneur l’exactitude des informations fournies et j’autorise l’établissement à vérifier ces données.';
-// Configure only after the recipient has been approved. Never guess an address.
-export const APPLICATION_RECIPIENT = '';
 export interface ApplicationField {
   key: string; label: string; type?: 'text' | 'email' | 'tel' | 'date' | 'number';
   options?: readonly string[]; optional?: boolean; maxLength?: number;

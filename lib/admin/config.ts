@@ -9,6 +9,7 @@ export const ADMIN_CONFIG = {
   navigation: [
     { slug: '', label: 'Vue d’ensemble', icon: 'overview', description: 'Registre privé du groupe, soldes internes et validations.' },
     { slug: 'demandes', label: 'Demandes', icon: 'requests', description: 'Toutes les demandes clients et dépôts soumis à décision.' },
+    { slug: 'candidatures', label: 'Demandes publiques', icon: 'requests', description: 'Dossiers envoyés à l’admin depuis le formulaire public.' },
     { slug: 'clients', label: 'Clients', icon: 'clients', description: 'Personnes et entreprises du groupe privé.' },
     { slug: 'comptes', label: 'Comptes internes', icon: 'accounts', description: 'Références personnelles internes non routables, poches par devise.' },
     { slug: 'transactions', label: 'Opérations', icon: 'transactions', description: 'Écritures internes et références justificatives.' },

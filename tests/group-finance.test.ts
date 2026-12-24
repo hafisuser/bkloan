@@ -141,7 +141,7 @@ test('Données, mutations et MFA restent gardées et ne collectent pas le formul
   assert.match(mfa,/factor.id === factorId/);assert.match(mfa,/mfa.challenge/);assert.match(mfa,/mfa.verify/);
   assert.doesNotMatch(mfa,/console\.|localStorage|service_role/);
   assert.match(readFileSync('.env.example','utf8'),/GROUP_FINANCE_ENABLED=false/);
-  assert.doesNotMatch(readFileSync('components/ApplicationForm.tsx','utf8'),/group_mutate|supabase|fetch\(|localStorage/);
+  const application=readFileSync('components/ApplicationForm.tsx','utf8');assert.doesNotMatch(application,/group_mutate|supabase|localStorage/);assert.match(application,/fetch\('\/api\/applications'/);assert.match(readFileSync('app/api/applications/route.ts','utf8'),/validTurnstile/);
   const migration=readFileSync('supabase/migrations/202611300001_group_finance.sql','utf8');
   assert.match(migration,/for update/);assert.match(migration,/deferrable initially deferred/);
   assert.doesNotMatch(migration,/service_role|grant .*on.*table.*to authenticated/i);

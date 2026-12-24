@@ -74,7 +74,7 @@ begin
  for item in select c.oid,c.relname,c.relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace
              where n.nspname='${config.schema}' and c.relkind in ('r','p') loop
   if not item.relrowsecurity then raise exception 'bolt_rls_missing: %',item.relname;end if;
-  foreach principal in array array['anon','authenticated'] loop
+  foreach principal in array array['anon','authenticated','service_role'] loop
    if has_table_privilege(principal,item.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') then
     raise exception 'bolt_direct_table_privilege: %.%',principal,item.relname;
    end if;
@@ -82,7 +82,7 @@ begin
  end loop;
  for item in select p.oid,p.proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace
              where n.nspname='${config.schema}' loop
-  foreach principal in array array['anon','authenticated'] loop
+  foreach principal in array array['anon','authenticated','service_role'] loop
    if has_function_privilege(principal,item.oid,'EXECUTE') then
     raise exception 'bolt_private_function_privilege: %.%',principal,item.proname;
    end if;
@@ -104,7 +104,21 @@ begin
  if has_function_privilege('anon','public.client_portal_snapshot()','EXECUTE')
     or has_function_privilege('authenticated','public.client_admin_snapshot(uuid)','EXECUTE')
     or not has_function_privilege('service_role','public.client_admin_snapshot(uuid)','EXECUTE') then
-  raise exception 'bolt_rpc_privilege_mismatch';end if;` : `if has_function_privilege('anon','public.group_workspaces()','EXECUTE')
+  raise exception 'bolt_rpc_privilege_mismatch';end if;
+ if to_regprocedure('public.client_application_submit(uuid,jsonb,text)') is null
+    or to_regprocedure('public.client_application_admin_list(uuid)') is null
+    or to_regprocedure('public.client_application_admin_close(uuid,uuid,text)') is null
+    or to_regprocedure('public.client_application_cleanup()') is null
+    or has_function_privilege('anon','public.client_application_submit(uuid,jsonb,text)','EXECUTE')
+    or has_function_privilege('authenticated','public.client_application_submit(uuid,jsonb,text)','EXECUTE')
+    or not has_function_privilege('service_role','public.client_application_submit(uuid,jsonb,text)','EXECUTE')
+    or has_function_privilege('anon','public.client_application_admin_list(uuid)','EXECUTE')
+    or has_function_privilege('authenticated','public.client_application_admin_close(uuid,uuid,text)','EXECUTE')
+    or not has_function_privilege('service_role','public.client_application_admin_list(uuid)','EXECUTE')
+    or not has_function_privilege('service_role','public.client_application_admin_close(uuid,uuid,text)','EXECUTE') then
+  raise exception 'bolt_public_application_rpc_privilege_mismatch';end if;
+ if (select count(*) from cron.job where jobname='client-public-application-cleanup')<>1 then
+  raise exception 'bolt_public_application_cleanup_not_scheduled';end if;` : `if has_function_privilege('anon','public.group_workspaces()','EXECUTE')
     or not has_function_privilege('authenticated','public.group_workspaces()','EXECUTE') then
   raise exception 'bolt_rpc_privilege_mismatch';end if;`}
 end $bolt_verify$;

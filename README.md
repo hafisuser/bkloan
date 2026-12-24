@@ -113,18 +113,13 @@ Le bouton **Faire une demande** de la section **Nos expertises** ouvre une page 
 - Montant, devise et durée pilotent les calculs de `lib/loan.ts`, identiques au simulateur. La grâce reste entièrement gratuite. Le nombre de mensualités payantes est distinct de la durée totale incluant la grâce. Pour investissement/crédit-bail, les chiffres sont explicitement une illustration de prêt, pas une offre ni des loyers contractuels.
 - **Voir l’aperçu** contrôle les données et la certification. **Modifier les informations** permet de reprendre la saisie sans perdre les valeurs.
 - **Télécharger le PDF** utilise jsPDF et les polices locales. **Imprimer / PDF** imprime uniquement le récapitulatif via les réglages du navigateur. Le document est confidentiel, non transmis et non signé électroniquement.
-- Aucune API de soumission, base de données, stockage local/session ou cookie de formulaire. Les valeurs sont seulement dans l’état React de cet onglet. Une actualisation efface la saisie. Un avertissement de sortie peut être affiché par le navigateur en cas de modifications. L’utilisateur peut aussi effacer explicitement la demande.
-- Les données ne sont pas ajoutées à l’URL ni aux requêtes réseau. Les seules ressources nécessaires au PDF sont le code et les polices du site. Les fichiers PDF, impressions, fonctions d’autoremplissage/restauration propres au navigateur et messages de la messagerie ne sont pas gérés par le site.
-
-### Messagerie : destinataire à définir
-
-L’utilisateur a choisi l’ouverture de **sa propre messagerie**, et non un service d’envoi serveur. Aucun expéditeur ne peut être imposé : l’utilisateur choisira son compte dans sa messagerie, puis devra joindre manuellement le PDF avant d’envoyer.
-
-`APPLICATION_RECIPIENT` dans `lib/application.ts` reste vide jusqu’à validation de l’adresse destinataire. Le bouton est donc **désactivé**, avec une explication visible ; aucun faux succès n’est affiché. Après configuration, le lien `mailto:` n’inclura aucune information personnelle du formulaire, seulement un objet et un message génériques. Il n’attache pas automatiquement le PDF.
+- Avant l’envoi explicite, les informations restent dans l’état React de cet onglet. Après aperçu, l’utilisateur doit cocher un consentement distinct et terminer Cloudflare Turnstile, puis cliquer **Envoyer à l’admin**. Le serveur revalide les champs et transmet toutes les valeurs, y compris IBAN et numéro de sécurité sociale facultatifs, au schéma privé du projet CLIENT. Il n’envoie pas le PDF.
+- Les demandes sont visibles aux administrateurs CLIENT habilités sous `/admin/candidatures`; l’admin peut contacter l’adresse fournie via un lien mailto depuis son poste. Après clôture admin, `pg_cron` supprime le dossier 30 jours plus tard. La tâche doit être vérifiée après migration, et les sauvegardes de l’hébergeur peuvent avoir une rétention distincte. Voir `docs/integrated-platform.md`.
+- L’envoi échoue fermé tant que CLIENT Supabase, pont serveur, migration CLIENT `202612160002_public_applications.sql`, variables Turnstile (site key publique et secret uniquement serveur) et cron ne sont pas configurés. PDF local et impression restent disponibles. Aucune donnée de formulaire n’est ajoutée à l’URL.
 
 ### Vérifications du formulaire
 
-`tests/application.test.ts` couvre les champs obligatoires, les trois expertises, la certification, dates/email/téléphone, valeurs financières, IBAN/SWIFT, calculs partagés, récapitulatif et PDF multipage avec accents. Contrôles complémentaires effectués dans un navigateur sur le build de production : lien de navigation, validation, modification depuis l’aperçu, grâce de 36 mois au-dessus de 10 millions, téléchargement réel du PDF, impression, absence de débordement à 375 px, stockage local/session vide et absence de requête contenant les données saisies, remise à zéro à l’actualisation.
+`tests/application.test.ts` couvre les champs obligatoires, les trois expertises, la certification, dates/email/téléphone, valeurs financières, IBAN/SWIFT, calculs partagés, validation serveur en liste blanche, transmission explicite et PDF multipage avec accents. Le parcours d’envoi, Turnstile, RPCs privées et planification cron ont des gardes et contrôles automatisés ; aucun envoi réel, migration Supabase distante ou essai d’effacement après 30 jours n’a été exécuté. Le parcours navigateur connecté reste à vérifier après configuration du propriétaire. Les valeurs saisies ne sont pas placées dans l’URL.
 
 ## Carrousel de financement à l’accueil
 

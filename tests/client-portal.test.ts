@@ -27,7 +27,7 @@ test('client : routes, actions et démo isolées des habilitations administrateu
  assert.match(readFileSync('components/client-portal/PortalForm.tsx','utf8'),/demo\?local:submitPortalRequest/);
  assert.match(readFileSync('components/client-portal/PortalForm.tsx','utf8'),/disabled=\{!hydrated\|\|!enabled\|\|demo\|\|pending\}/);
  assert.match(readFileSync('lib/client/actions.ts','utf8'),/assurance\?\.nextLevel === 'aal2'/);
- assert.doesNotMatch(readFileSync('components/ApplicationForm.tsx','utf8'),/supabase|createClientAuthClient|fetch\(|sessionStorage|localStorage/);
+ const application=readFileSync('components/ApplicationForm.tsx','utf8');assert.doesNotMatch(application,/supabase|createClientAuthClient|sessionStorage|localStorage/);assert.match(application,/fetch\('\/api\/applications'/);assert.match(readFileSync('app/api/applications/route.ts','utf8'),/validTurnstile/);
 });
 test('client PostgreSQL : isolation, réservations, MFA, idempotence et demandes sans exécution',async t=>{
  const db=new PGlite();

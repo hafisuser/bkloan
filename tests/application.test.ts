@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { APPLICATION_GROUPS, APPLICATION_RECIPIENT, EXPERTISES, applicationSections, creditRows, localDate, validIban, validateApplication, type ApplicationValues } from '../lib/application';
+import { APPLICATION_GROUPS, EXPERTISES, applicationSections, creditRows, localDate, validIban, validateApplication, type ApplicationValues } from '../lib/application';
+import { validateIntake } from '../lib/application-intake/validation';
 import { calculateLoan } from '../lib/loan';
 import { buildApplicationPdf } from '../lib/application-pdf';
 
@@ -69,12 +70,20 @@ test('PDF français multipage généré avec toutes les rubriques et valeurs lon
   assert.ok(bytes.length > 10000);
 });
 
-test('pas de destinataire inventé, stockage persistant ni envoi serveur', () => {
-  assert.equal(APPLICATION_RECIPIENT, '');
+test('validation serveur en liste blanche et transmission explicite des données sensibles', () => {
+  assert.equal(validateIntake(valid, true), true);
+  assert.equal(validateIntake({ ...valid, iban: 'FR7630006000011234567890189', socialSecurity: 'TEST-SSN' }, true), true);
+  assert.equal(validateIntake(valid, false), false);
+  assert.equal(validateIntake({ ...valid, extra: 'unexpected' }, true), false);
+  assert.equal(validateIntake({ ...valid, email: 'invalid' }, true), false);
   const source = readFileSync('components/ApplicationForm.tsx', 'utf8');
-  assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB|navigator\.sendBeacon|fetch\(/);
-  assert.match(source, /disabled={!APPLICATION_RECIPIENT}/);
+  assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB|navigator\.sendBeacon/);
+  assert.match(source, /fetch\('\/api\/applications'/);
+  assert.match(source, /Envoyer à l’admin/);
+  assert.match(source, /submissionConsent/);
+  assert.match(source, /TurnstileField/);
   assert.match(source, /fieldset disabled={!ready}/);
+  assert.match(readFileSync('app/api/applications/route.ts', 'utf8'), /client_application_submit|submitApplication/);
   assert.match(readFileSync('components/Investors.tsx', 'utf8'), /href="\/demande"/);
 });
 
