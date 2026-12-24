@@ -63,7 +63,7 @@ Le diagnostic `npm run db:check-config` ne fait aucun appel réseau et ne révè
 
 Une identité serveur autorisée est requise, puis l’action appelle `updateUser`. La sonde observe une vérification d’identité et un appel de modification, sans appel de vérification du niveau MFA.
 
-**Condition d’exploitation non vérifiée :** le fournisseur réel devrait accepter le changement depuis une session aal1 avec un facteur actif. Il peut déjà bloquer cette opération. Aucun changement de mot de passe réel, contournement MFA distant ni accès financier n’a été démontré. La passerelle du registre exige séparément aal2 et des rôles SQL.
+**Constat historique SEC-02, désormais corrigé :** le changement du mot de passe administrateur exige `aal2` côté serveur. La décision distincte du 16 décembre 2026 n’autorise le mot de passe seul que pour le pont de gestion des clients (voir l’addendum ci-dessous). Aucun changement de mot de passe réel, contournement MFA distant ni accès financier n’a été démontré.
 
 **Action proposée :** vérification d’assurance explicite, échec fermé, réauthentification appropriée et parcours de récupération testé sans exception de contournement.
 
@@ -110,3 +110,10 @@ Les garde-fous d’identité serveur, séparation ADMIN/CLIENT, clé élevée c�
 Non vérifiés : déploiement Bolt réel, domaine/TLS/CDN/WAF/HSTS, Auth/MFA/SMTP et scanner distants, RLS effective en production, secrets du compte, délivrabilité, contrats, journaux/alertes et restauration. Aucun test intrusif ni dossier client réel utilisé.
 
 **Conclusion :** préparation et recette locale réalisées ; installation distante Bolt encore bloquée par l’accès et la configuration. L’audit identifie les actions à réaliser, sans les annoncer comme corrigées ni certifier la production.
+
+
+## Addendum — politique admin mise à jour le 16 décembre 2026
+
+Le propriétaire a explicitement choisi d’autoriser la gestion courante des clients avec le mot de passe seul. Le code du pont retire donc l’exigence `aal2`, tout en conservant l’identité ADMIN confirmée/allowlistée, sa revérification serveur, le rôle `client_private.staff`, la clé CLIENT uniquement côté serveur et l’activation explicite du pont. La garde `aal2` du changement de mot de passe administrateur reste en place, distinctement du pont; ce dernier contrôle conserve la revalidation d’identité, la longueur minimale, la confirmation et la révocation globale des sessions selon leurs parcours respectifs. Les exigences MFA du portail client et du registre groupe ne sont pas modifiées.
+
+**Risque accepté :** un mot de passe ou une session ADMIN compromis peut suffire à gérer les clients. La configuration de production garde le pont fermé tant que sa clé serveur et son activation ne sont pas prêtes; cette modification de code ne signifie pas que l’administration CLIENT est déjà accessible en production. Les constats `aal2` du pont décrits dans le corps de cet audit sont historiques et supersédés par cet addendum.

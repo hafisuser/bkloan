@@ -26,7 +26,8 @@ test('connexion administrateur réelle conservée, sans lien ni choix de profil 
   assert.match(selector,/access === 'admin'/);
   assert.doesNotMatch(selector,/accès internes|demo-admin/);
   assert.match(readFileSync('lib/admin/auth.ts','utf8'),/if \(!identity\) redirect\('\/admin\/connexion'\)/);
-  assert.match(readFileSync('lib/platform-admin/bridge.ts','utf8'),/currentLevel!=='aal2'/);
+  const bridge=readFileSync('lib/platform-admin/bridge.ts','utf8');
+  assert.match(bridge,/await requireAdmin\(\)/);assert.match(bridge,/auth\.auth\.getUser\(\)/);assert.doesNotMatch(bridge,/getAuthenticatorAssuranceLevel|currentLevel.*aal2/);
 });
 
 test('démonstration client et protections de lecture seule inchangées', () => {

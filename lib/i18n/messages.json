@@ -2314,11 +2314,6 @@
     "Sitzung aktualisieren ↗",
     "Actualizar la sesión ↗"
   ],
-  "En cas de perte du facteur, utilisez la procédure de récupération contrôlée chez le fournisseur d’identité. Aucun contournement du second facteur n’est fourni ici.": [
-    "If you lose your factor, use the identity provider’s controlled recovery process. No second-factor bypass is provided here.",
-    "Nutzen Sie bei Verlust des Faktors das kontrollierte Wiederherstellungsverfahren des Identitätsanbieters. Hier gibt es keine Umgehung des zweiten Faktors.",
-    "Si pierde el factor, utilice la recuperación controlada del proveedor de identidad. Aquí no se permite eludir el segundo factor."
-  ],
   "Démonstration en lecture seule : aucune donnée enregistrée.": [
     "Read-only demo: no data saved.",
     "Schreibgeschützte Demo: keine Daten gespeichert.",
@@ -4494,20 +4489,10 @@
     "← Zurück zur Website",
     "← Volver al sitio"
   ],
-  "Les espaces internes exigent une session vérifiée par mot de passe et code TOTP. Aucun secret n’est à transmettre à l’équipe de développement.": [
-    "Internal spaces require a session verified by password and TOTP code. Never send secrets to the development team.",
-    "Interne Bereiche erfordern eine mit Passwort und TOTP-Code bestätigte Sitzung. Keine Geheimnisse an das Entwicklungsteam senden.",
-    "Los espacios internos requieren una sesión verificada con contraseña y código TOTP. No transmita secretos al equipo de desarrollo."
-  ],
   "Vous pouvez retourner au tableau de bord.": [
     "You can return to the dashboard.",
     "Sie können zur Übersicht zurückkehren.",
     "Puede volver al panel."
-  ],
-  "Modifier mon mot de passe après vérification du second facteur": [
-    "Change my password after second-factor verification",
-    "Passwort nach Prüfung des zweiten Faktors ändern",
-    "Cambiar mi contraseña tras validar el segundo factor"
   ],
   "Faire une demande — {0}": [
     "Apply now — {0}",
@@ -7183,5 +7168,60 @@
     "Your email address",
     "Ihre E-Mail-Adresse",
     "Su dirección de email"
+  ],
+  "Modifier mon mot de passe": [
+    "Change my password",
+    "Passwort ändern",
+    "Cambiar mi contraseña"
+  ],
+  "En cas de perte du facteur, utilisez la procédure de récupération contrôlée chez le fournisseur d’identité. Aucun contournement du second facteur n’est fourni ici.": [
+    "If you lose your factor, use the identity provider's controlled recovery procedure. No bypass of the second factor is provided here.",
+    "Wenden Sie sich bei Verlust des Faktors an das kontrollierte Wiederherstellungsverfahren des Identitätsanbieters. Eine Umgehung des zweiten Faktors wird nicht bereitgestellt.",
+    "Si pierde el factor, utilice el procedimiento de recuperación controlado del proveedor de identidad. No se ofrece ninguna forma de eludir el segundo factor."
+  ],
+  "Confirmez votre adresse email": [
+    "Confirm your email address",
+    "Bestätigen Sie Ihre E-Mail-Adresse",
+    "Confirme su dirección de correo electrónico"
+  ],
+  "Saisissez le code à 8 chiffres envoyé à {email}.": [
+    "Enter the 8-digit code sent to {email}.",
+    "Geben Sie den an {email} gesendeten 8-stelligen Code ein.",
+    "Introduzca el código de 8 dígitos enviado a {email}."
+  ],
+  "Code de confirmation (8 chiffres)": [
+    "Confirmation code (8 digits)",
+    "Bestätigungscode (8 Ziffern)",
+    "Código de confirmación (8 dígitos)"
+  ],
+  "Vérifier le code": [
+    "Verify code",
+    "Code überprüfen",
+    "Verificar el código"
+  ],
+  "Renvoyer un code": [
+    "Resend a code",
+    "Code erneut senden",
+    "Reenviar un código"
+  ],
+  "Adresse email confirmée. L’activation du compte reste soumise à une vérification manuelle.": [
+    "Email address confirmed. Account activation is still subject to manual review.",
+    "E-Mail-Adresse bestätigt. Die Kontoaktivierung bleibt einer manuellen Prüfung vorbehalten.",
+    "Dirección de correo confirmada. La activación de la cuenta sigue sujeta a revisión manual."
+  ],
+  "Le pont de gestion des clients accepte le mot de passe seul. Le registre interne du groupe et la modification du mot de passe exigent TOTP. Aucun secret n’est à transmettre à l’équipe de développement.": [
+    "The client management bridge accepts password-only access. TOTP is required for the group internal ledger and password changes. Never send secrets to the development team.",
+    "Die Kundenverwaltung akzeptiert ausschließlich das Passwort. TOTP ist für das interne Gruppenregister und Passwortänderungen erforderlich. Keine Geheimnisse an das Entwicklungsteam senden.",
+    "El puente de gestión de clientes acepta solo contraseña. Se requiere TOTP para el registro interno del grupo y los cambios de contraseña. No envíe secretos al equipo de desarrollo."
+  ],
+  "Modifier mon mot de passe après vérification du second facteur": [
+    "Change my password after second-factor verification",
+    "Passwort nach Prüfung des zweiten Faktors ändern",
+    "Cambiar mi contraseña tras validar el segundo factor"
+  ],
+  "Pour modifier le mot de passe, validez le second facteur. En cas de perte, utilisez la procédure de récupération contrôlée du fournisseur d’identité.": [
+    "To change your password, verify the second factor. If you lose it, use the identity provider’s controlled recovery procedure.",
+    "Bestätigen Sie zum Ändern des Passworts den zweiten Faktor. Verwenden Sie bei Verlust das kontrollierte Wiederherstellungsverfahren des Identitätsanbieters.",
+    "Para cambiar la contraseña, valide el segundo factor. Si lo pierde, utilice el procedimiento de recuperación controlado del proveedor de identidad."
   ]
 }

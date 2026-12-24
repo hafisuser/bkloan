@@ -39,13 +39,19 @@ test('les comptes clients nécessitent une confirmation et les mots de passe son
   assert.equal(validClientCredentials('client@example.com', 'short'), false);
 });
 
-test('inscription protégée côté serveur, données financières publiques non collectées', () => {
+test('inscription OTP protégée côté serveur, données financières publiques non collectées', () => {
   const actions = readFileSync('lib/client/actions.ts', 'utf8');
   for (const expression of [/config.signupEnabled/, /if \(!captchaToken\)/, /clientRegistrationPolicyReady/, /data.session/, /confirmation/, /acknowledgement/]) assert.match(actions, expression);
-  assert.match(actions, /emailRedirectTo:.*captchaToken/);
+  assert.match(actions, /signUp\(\{ email, password, options: \{ emailRedirectTo:.*captchaToken/);
+  assert.match(actions, /verifyOtp\(\{ email, token, type: 'signup'/);
+  assert.match(actions, /resend\(\{ type: 'signup', email/);
+  assert.ok(actions.includes('!/^\\d{8}$/.test(token)'));
   assert.match(actions, /signInWithPassword\(.*options: \{ captchaToken \}/);
   assert.match(actions, /resetPasswordForEmail\(.*captchaToken/);
   assert.match(readFileSync('lib/client/auth-config.ts', 'utf8'), /settings.mailer_autoconfirm === false/);
+  const otp = readFileSync('components/portal/ClientAuthForm.tsx', 'utf8');
+  assert.match(otp, /autoComplete="one-time-code"/);
+  assert.match(otp, /Renvoyer un code/);
   assert.doesNotMatch(readFileSync('components/ApplicationForm.tsx', 'utf8'), /createClientAuthClient|supabase|localStorage|sessionStorage|fetch\(/);
 });
 
