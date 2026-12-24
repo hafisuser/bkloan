@@ -21,7 +21,7 @@ export function validatePlatformCommand(form:FormData):{command:PlatformCommand;
  const id=(k='id')=>text(k,36,36)&&UUID.test(data[k]);const choice=(k:string,values:readonly string[])=>text(k)&&values.includes(data[k]);const money=()=>{const n=parseMinor(String(form.get('amount')||''));if(!n)return false;data.amount_minor=n;return true;};
  if(!text('reason',3,500))return null;
  switch(command){
- case 'treasury_initialize':if(!text('acknowledgement')||data.acknowledgement!=='SOLDES_MANUELS_NON_JUSTIFIES')return null;break;
+ case 'treasury_initialize':{const acknowledgement=String(form.get('acknowledgement')||'');if(acknowledgement!=='on'&&acknowledgement!=='SOLDES_MANUELS_NON_JUSTIFIES')return null;data.acknowledgement='SOLDES_MANUELS_NON_JUSTIFIES';break;}
  case 'treasury_add':if(!money()||!choice('currency',PLATFORM_CURRENCIES)||!text('reference',3,160)||!text('external_name',2,150))return null;break;
  case 'admin_transfer':case 'external_credit':if(!money()||!id('account_id')||!text('reference',3,160))return null;if(command==='external_credit'&&(!text('external_name',2,150)||!text('external_number',3,100)))return null;break;
  case 'client_status':if(!id()||!choice('status',['pending','active','blocked']))return null;break;
